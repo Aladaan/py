@@ -126,7 +126,7 @@ def main(page: ft.Page):
     page.padding = 15
 
     fb = FastFirebaseClient(PROJECT_ID, SSL_CTX)
-    user = {"uid": None, "token": None, "email": "", "name": "لاعب"}
+    user = {"uid": None, "token": None, "email": "", "name": "لاعب","password": ""}
     state = {
         "mode": "AI", "diff": "HARD", "turn": "X", "me": "X",
         "board": [""] * 9, "over": False, "sx": 0, "so": 0, "sd": 0,
@@ -160,6 +160,7 @@ def main(page: ft.Page):
             "fields": {
                 "name": {"stringValue": user["name"]},
                 "email": {"stringValue": user["email"]},
+                "password": {"stringValue": user["password"]},
                 "score_x": {"integerValue": str(state["sx"])},
                 "score_o": {"integerValue": str(state["so"])},
                 "score_draw": {"integerValue": str(state["sd"])}
@@ -224,7 +225,7 @@ def main(page: ft.Page):
             login_view.update()
             return
 
-        user["uid"], user["token"], user["email"] = res["localId"], res["idToken"], em
+        user["uid"], user["token"], user["email"], user["password"] = res["localId"], res["idToken"], em , pw
         if state["is_signup"] and name_in.value.strip():
             user["name"] = name_in.value.strip()
             await loop.run_in_executor(None, save_scores)
